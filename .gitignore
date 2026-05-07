@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+*.tmp
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+data/calendar.export.json
+data/schedule.export.json
+
+.DS_Store
+Thumbs.db

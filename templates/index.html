@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日程安排</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="panel calendar-panel">
+        <div class="panel-header">
+          <div>
+            <h1 id="month-title"></h1>
+          </div>
+          <div class="month-actions">
+            <button class="today-btn" id="go-today" type="button">回到今日</button>
+            <button class="icon-btn" id="prev-month" type="button" aria-label="上个月">
+              &#8249;
+            </button>
+            <button class="icon-btn" id="next-month" type="button" aria-label="下个月">
+              &#8250;
+            </button>
+          </div>
+        </div>
+
+        <div class="weekdays" id="weekday-row"></div>
+        <div class="calendar-grid calendar-almanac" id="calendar-grid"></div>
+      </section>
+
+      <section class="panel schedule-panel">
+        <div class="info-card collapsed" id="day-info-card">
+          <button class="info-summary" id="day-info-toggle" type="button" aria-expanded="false">
+            <div class="day-info-top">
+              <div class="summary-main">
+                <h2 id="selected-date-title">选择日期以查看详情</h2>
+                <p class="subtle hidden" id="selected-date-subtitle">点击展开查看完整黄历与日期信息</p>
+                <div class="summary-inline-line" id="summary-inline-line"></div>
+              </div>
+              <div class="summary-side">
+                <div class="day-type-pill" id="day-type-pill"></div>
+                <span class="info-chevron" id="info-chevron">&#8250;</span>
+              </div>
+            </div>
+            <div class="info-primary">
+              <div class="info-lunar-line" id="info-lunar-line"></div>
+            </div>
+          </button>
+          <div class="info-details" id="info-details">
+            <div class="info-grid" id="info-grid"></div>
+            <div class="info-long-list">
+              <div class="info-long-item">
+                <span class="info-label">宜</span>
+                <p id="info-suit"></p>
+              </div>
+              <div class="info-long-item">
+                <span class="info-label">忌</span>
+                <p id="info-avoid"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-header schedule-header">
+          <div>
+            <h3 id="schedule-section-title">当日日程</h3>
+            <p class="subtle" id="schedule-section-subtitle">可在这里新增、编辑或删除安排</p>
+          </div>
+          <button class="add-btn" id="toggle-form" type="button" aria-label="新增日程">+</button>
+        </div>
+
+        <form class="schedule-form hidden" id="schedule-form">
+          <div class="period-selector" id="period-selector">
+            <button class="period-btn active" type="button" data-period="all_day">全天</button>
+            <button class="period-btn" type="button" data-period="morning">上午</button>
+            <button class="period-btn" type="button" data-period="afternoon">下午</button>
+            <button class="period-btn" type="button" data-period="evening">晚上</button>
+            <button class="period-btn" type="button" data-period="late_night">凌晨</button>
+          </div>
+            <div class="time-group">
+              <label>
+                <span>开始</span>
+                <input type="time" id="start-time" />
+              </label>
+              <label>
+                <span>结束</span>
+                <input type="time" id="end-time" />
+              </label>
+            </div>
+          <div class="content-group">
+            <label for="schedule-content">内容</label>
+            <input
+              id="schedule-content"
+              type="text"
+              maxlength="200"
+              placeholder="输入安排"
+              required
+            />
+          </div>
+          <div class="form-actions">
+            <button class="ghost-btn" id="cancel-form" type="button">取消</button>
+            <button class="confirm-btn" type="submit">✓</button>
+          </div>
+        </form>
+
+        <div class="schedule-list" id="schedule-list"></div>
+        <div class="empty-state" id="empty-state">
+          <p>当天还没有日程，点击右上角加号开始添加</p>
+        </div>
+
+        <div class="data-panel collapsed" id="data-panel">
+          <button class="data-panel-toggle" id="data-panel-toggle" type="button" aria-expanded="false">
+            <span>日历日程操作</span>
+            <span class="data-panel-chevron" id="data-panel-chevron">&#8250;</span>
+          </button>
+          <div class="data-actions" id="data-actions">
+            <button class="data-btn" id="import-calendar-btn" type="button">导入日历</button>
+            <button class="data-btn" id="export-calendar-btn" type="button">导出日历</button>
+            <button class="data-btn" id="import-schedule-btn" type="button">导入日程</button>
+            <button class="data-btn" id="export-schedule-btn" type="button">导出日程</button>
+            <input id="import-calendar-input" type="file" accept=".json,application/json" hidden />
+            <input id="import-schedule-input" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
